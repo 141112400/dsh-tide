@@ -30,6 +30,11 @@
     "README.md"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/141112400/dsh-tide.git"
+  },
+  "homepage": "https://github.com/141112400/dsh-tide#readme",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
