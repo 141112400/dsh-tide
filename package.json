@@ -1,0 +1,47 @@
+{
+  "name": "dsh-tide",
+  "version": "0.5.0",
+  "description": "心跳与时间感：定时心跳拍、唤醒卡、黑盒、想说话，以及会话时长/离开多久的时间投影；按对方真正安静了多久来决定要不要把助手叫起来。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "tide",
+    "heartbeat",
+    "time-sense",
+    "companion"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "lib/time-sense.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "slots"
+      ],
+      "external": [
+        "react"
+      ]
+    }
+  }
+}
