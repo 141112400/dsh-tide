@@ -34,6 +34,7 @@ function baseState(now = noon, extra = {}) {
 test('时间插件 Config 仍由合并包导出', () => {
   assert.ok(Config)
   assert.ok(['object', 'function'].includes(typeof Config))
+  assert.equal(DEFAULT_TALK.心潮, true)
 })
 
 test('用户安静不到 3 小时：不叫助手', () => {
@@ -185,7 +186,7 @@ test('本机配置接口：注册 state/save 两条路由，state 用同源读�
   const store = createTideStore(path.join(dir, '心潮.json'))
   store.feel({ feeling: '有点高兴' }, Date.now())
   try {
-  registerWebRoutes(fakeCtx, {}, { handle: { stateOf() { return null } } }, store)
+  registerWebRoutes(fakeCtx, {}, { handle: { stateOf() { return null } } }, store, () => true)
   assert.equal(routes.length, 2)
   const stateRoute = routes.find((r) => r.path === '/tide/state')
   assert.ok(stateRoute)
