@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Tide · Heartbeat & Time Sense",
-    "description": "Heartbeat beats, wake cards, blackbox, speak-up tools, and session/absence time context. Wakes only after 3 hours of real silence; up to 3 messages per unreplied burst, 20 minutes apart, then waits 3 hours from the last one."
+    "description": "Heartbeat beats, wake cards, blackbox, speak-up tools, session/absence time context, and a heart-tide ledger: unquantified feelings the assistant records itself and that ebb with time. Wakes only after 3 hours of real silence; up to 3 messages per unreplied burst, 20 minutes apart, then waits 3 hours from the last one."
   }
 }

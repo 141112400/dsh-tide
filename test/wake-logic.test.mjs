@@ -1,6 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
 import { __test, Config } from '../lib/index.js'
+import { createTideStore } from '../lib/emotion.js'
 
 const { talkGate, nextBurstState, buildCard, DEFAULT_TALK, registerWebRoutes } = __test
 const cfg = {
@@ -159,6 +163,14 @@ test('叫醒卡会写安静多久、这一串第几条', () => {
   assert.match(card, /heartbeat_skip/)
 })
 
+test('叫醒卡会带上还留着余温的心潮', () => {
+  const now = noon
+  const card = buildCard(cfg, baseState(now), { mode: 'miss', lastHuman: now - 4 * hour }, '\n\n你此刻的心潮（是你自己先前记下的）：\n- 有点高兴')
+  assert.match(card, /你此刻的心潮/)
+  assert.match(card, /有点高兴/)
+  assert.doesNotMatch(buildCard(cfg, baseState(now), { mode: 'miss', lastHuman: now - 4 * hour }), /你此刻的心潮/)
+})
+
 test('本机配置接口：注册 state/save 两条路由，state 用同源读取返回 JSON', async () => {
   const routes = []
   const fakeCtx = {
@@ -169,7 +181,11 @@ test('本机配置接口：注册 state/save 两条路由，state 用同源读�
     },
     effect(fn) { fn() },
   }
-  registerWebRoutes(fakeCtx, {}, { handle: { stateOf() { return null } } })
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-tide-'))
+  const store = createTideStore(path.join(dir, '心潮.json'))
+  store.feel({ feeling: '有点高兴' }, Date.now())
+  try {
+  registerWebRoutes(fakeCtx, {}, { handle: { stateOf() { return null } } }, store)
   assert.equal(routes.length, 2)
   const stateRoute = routes.find((r) => r.path === '/tide/state')
   assert.ok(stateRoute)
@@ -183,8 +199,13 @@ test('本机配置接口：注册 state/save 两条路由，state 用同源读�
   assert.equal(res.statusCode, 200)
   const body = JSON.parse(res.body)
   assert.equal(body.ok, true)
-  assert.equal(body.version, '0.5.0')
+  assert.equal(body.version, '0.6.0')
+  assert.ok(body.emotion && Array.isArray(body.emotion.current))
+  assert.equal(body.emotion.current[0].feeling, '有点高兴')
   assert.equal(body.talk.cfg.想念阈值分钟, 180)
   assert.equal(body.talk.cfg.连发上限, 3)
   assert.equal(body.talk.cfg.连发间隔分钟, 20)
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
 })
